@@ -226,6 +226,36 @@ systemd-run -t /bin/bash
 gcc -wrapper /bin/sh,-s .
 ```
 
+### pip提权
+
+```shell
+# 将当前进程（这里是拥有root权限的pip子进程）替换为一个交互式的Shell，并将这个Shell的所有标准输入、输出和错误都重定向到你的终端
+echo 'import os; os.system("exec /bin/sh </dev/tty >/dev/tty 2>/dev/tty")' >setup.py
+# pip install会调用python执行setup.py脚本
+sudo pip install .
+```
+
+1. `exec /bin/sh`
+`exec` 是 shell 内建命令，作用是：**不创建新进程，而是用后面的程序替换当前 shell 进程。**
+
+所以执行到`exec /bin/sh`时，当前进程会“变身”成一个 `/bin/sh`，PID 不变，原来的 shell 不会继续往下执行，也不会返回。
+
+在`os.system("exec /bin/sh ...")`里，os.system 通常会启动`/bin/sh -c'命令'`，然后这个外层 shell 执行 `exec /bin/sh ...，`把自己替换成交互式 shell。
+
+2. `</dev/tty`
+`<`是标准输入重定向。
+`/dev/tty`是当前进程的控制终端设备，也就是你当前所在的终端。
+
+`</dev/tty`意思是：让 `/bin/sh` 从当前终端读取输入。这样你输入的命令才会被这个 shell 读到。
+
+3. `>/dev/tty`
+`>`是标准输出重定向。
+`>/dev/tty` 意思是：让 `/bin/sh` 的输出写到当前终端。这样你才能看到 shell 的提示符和命令结果。
+
+4. `2>/dev/tty`
+`2>` 是标准错误重定向。
+`2>/dev/tty` 意思是：让 `/bin/sh` 的错误输出也写到当前终端。这样报错信息也能显示出来。
+
 ## 服务漏洞提权
 
 ### MySQL-UDF提权
