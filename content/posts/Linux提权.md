@@ -11,10 +11,14 @@ description = "Linux常见提权方法"
 
 ### 方向键修复
 
-使用rlwrap修复方向键乱码问题
+使用rlwrap修复方向键乱码问题并获得补全功能
+
+- `c`: 按TAB键时补全本地文件名
+- `A`: 强制rlwrap使用自己的readline行编辑功能
+- `r`: 记住命令的输入和输出中出现的单词，并用它们来构建动态的补全列表
 
 ```shell
-rlwrap nc -lvnp 443
+rlwrap -cAr nc -lvnp 443
 ```
 
 ### 终端升级
