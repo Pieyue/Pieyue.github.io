@@ -2,7 +2,7 @@
 date = '2026-12-17T19:10:15+08:00'
 draft = false
 title = '[HMV]Hiden渗透记录'
-tags = ['HackMyVM','CopyFail']
+tags = ['渗透','HackMyVM','CopyFail']
 categories = ["靶机渗透"]
 +++
 
