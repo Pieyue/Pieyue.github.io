@@ -6,7 +6,7 @@ tags = ['渗透','HackMyVM','隐写']
 categories = ["靶机渗透"]
 +++
 
-![](https://cdn.jsdelivr.net/gh/Pieyue/blog_images@main/%E9%9D%B6%E6%9C%BA/BlindSpot/banner.avif)
+![](https://hackmyvm.eu/static/images/vm/blindspot.png)
 
 ## 主机发现&端口扫描
 
